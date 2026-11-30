@@ -28,7 +28,7 @@ POST http://localhost:8080/api/project-boards
 Content-Type: application/json
 
 {
-  "name": "Mijn eerste projectboard"
+  "name": "FR-02 test make of projectboard"
 }
 
 ### 6. Test: projectboard aanmaken zonder naam
@@ -39,16 +39,16 @@ Content-Type: application/json
   "name": ""
 }
 
-### 7. Projectboard aanpassen
-PUT http://localhost:8080/api/project-boards/1
+### 7. Test: projectboard aanpassen
+PUT http://localhost:8080/api/project-boards/8
 Content-Type: application/json
 
 {
-  "name": "Flowly - Mijn project"
+  "name": "Flowly FR-02 test"
 }
 
 ### 8. Test: projectboard aanpassen met lege naam
-PUT http://localhost:8080/api/project-boards/1
+PUT http://localhost:8080/api/project-boards/8
 Content-Type: application/json
 
 {
@@ -64,7 +64,7 @@ Content-Type: application/json
 }
 
 ### 10. Projectboard verwijderen
-DELETE http://localhost:8080/api/project-boards/1
+DELETE http://localhost:8080/api/project-boards/8
 
 ### 11. Projectboard aanmaken voor FR-03
 POST http://localhost:8080/api/project-boards
@@ -75,7 +75,7 @@ Content-Type: application/json
 }
 
 ### 12. Eerste taak aanmaken
-POST http://localhost:8080/api/project-boards/2/tasks
+POST http://localhost:8080/api/project-boards/9/tasks
 Content-Type: application/json
 
 {
@@ -84,40 +84,42 @@ Content-Type: application/json
 }
 
 ### 13. Taken van projectboard ophalen
-GET http://localhost:8080/api/project-boards/2/tasks
+GET http://localhost:8080/api/project-boards/9/tasks
 
 ### 14. Taak aanpassen
-PUT http://localhost:8080/api/project-boards/2/tasks/1
+PUT http://localhost:8080/api/project-boards/9/tasks/6
 Content-Type: application/json
 
 {
   "title": "Flowly backend afronden",
-  "description": "De CRUD-functionaliteit voor taken testen en afronden."
+  "description": "De CRUD-functionaliteit voor taken testen en afronden.",
+  "status": "IN_PROGRESS"
 }
-
 ### 15. Test: taak aanpassen met lege titel
-PUT http://localhost:8080/api/project-boards/2/tasks/1
+PUT http://localhost:8080/api/project-boards/9/tasks/6
 Content-Type: application/json
 
 {
   "title": "",
-  "description": "Deze wijziging mag niet worden opgeslagen."
+  "description": "Deze wijziging mag niet worden opgeslagen.",
+  "status": "BACKLOG"
 }
 
 ### 16. Controleren of taakgegevens behouden zijn
-GET http://localhost:8080/api/project-boards/2/tasks
+GET http://localhost:8080/api/project-boards/9/tasks
 
 ### 17. Test: niet-bestaande taak aanpassen
-PUT http://localhost:8080/api/project-boards/2/tasks/9999
+PUT http://localhost:8080/api/project-boards/9/tasks/9999
 Content-Type: application/json
 
 {
   "title": "Bestaat niet",
-  "description": "Deze taak bestaat niet."
+  "description": "Deze taak bestaat niet.",
+  "status": "BACKLOG"
 }
 
 ### 18. Taak verwijderen
-DELETE http://localhost:8080/api/project-boards/2/tasks/1
+DELETE http://localhost:8080/api/project-boards/9/tasks/6
 
 ### 19. Controleren of taak verwijderd is
-GET http://localhost:8080/api/project-boards/2/tasks
+GET http://localhost:8080/api/project-boards/9/tasks
