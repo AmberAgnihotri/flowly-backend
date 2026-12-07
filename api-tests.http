@@ -123,3 +123,37 @@ DELETE http://localhost:8080/api/project-boards/9/tasks/6
 
 ### 19. Controleren of taak verwijderd is
 GET http://localhost:8080/api/project-boards/9/tasks
+
+### 20. Fout wachtwoord bij inloggen
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{ "username": "amber", "password": "verkeerd" }
+
+### 21. Dubbele username
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{ "username": "amber", "password": "FlowlyTest123!" }
+
+### 22. Wachtwoord korter dan 10 tekens
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{ "username": "nieuw", "password": "kort" }
+
+### 23. Uitloggen
+POST http://localhost:8080/api/auth/logout
+
+### 24. Taak verplaatsen
+PUT http://localhost:8080/api/project-boards/9/tasks/17
+Content-Type: application/json
+
+{
+  "title": "Eerste testtaak",
+  "description": "Controleren of taken aangemaakt kunnen worden.",
+  "status": "COMPLETED"
+}
+
+### 25. Controleren of de status is opgeslagen (K-04.01)
+GET http://localhost:8080/api/project-boards/9/tasks
