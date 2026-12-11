@@ -1,6 +1,9 @@
+
 package com.flowly.flowlybackend.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tasks")
@@ -24,6 +27,14 @@ public class Task {
     @Column(nullable = false, length = 20)
     private TaskStatus status = TaskStatus.BACKLOG;
 
+    @OneToMany(
+            mappedBy = "task",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @OrderBy("stepOrder ASC")
+    private List<Subtask> subtasks = new ArrayList<>();
+
     protected Task() {
     }
 
@@ -41,4 +52,8 @@ public class Task {
     public void setDescription(String description) { this.description = description; }
     public TaskStatus getStatus() { return status; }
     public void setStatus(TaskStatus status) { this.status = status; }
+
+    public List<Subtask> getSubtasks() {
+        return subtasks;
+    }
 }

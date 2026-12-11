@@ -136,13 +136,30 @@ public class TaskService {
         return projectBoard;
     }
 
+
     private TaskResponse toResponse(Task task) {
+
+        int totalSubtasks = task.getSubtasks().size();
+
+        int completedSubtasks = (int) task.getSubtasks()
+                .stream()
+                .filter(subtask -> subtask.isCompleted())
+                .count();
+
+        int progressPercentage = totalSubtasks == 0
+                ? 0
+                : (completedSubtasks * 100) / totalSubtasks;
+
         return new TaskResponse(
                 task.getId(),
                 task.getProjectBoard().getId(),
                 task.getTitle(),
                 task.getDescription(),
-                task.getStatus()
+                task.getStatus(),
+                completedSubtasks,
+                totalSubtasks,
+                progressPercentage
         );
     }
+
 }
