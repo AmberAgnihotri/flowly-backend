@@ -157,3 +157,40 @@ Content-Type: application/json
 
 ### 25. Controleren of de status is opgeslagen (K-04.01)
 GET http://localhost:8080/api/project-boards/9/tasks
+
+### 26. Eerste subtask aanmaken (FR-05)
+POST http://localhost:8080/api/project-boards/9/tasks/17/subtasks
+Content-Type: application/json
+
+{
+  "title": "Design the homepage",
+  "stepOrder": 1
+}
+
+### 27. Subtasks ophalen (FR-05)
+GET http://localhost:8080/api/project-boards/9/tasks/17/subtasks
+
+### 28. Subtask afvinken (FR-06)
+PUT http://localhost:8080/api/project-boards/9/tasks/17/subtasks/1
+Content-Type: application/json
+
+{
+  "title": "Design the homepage",
+  "isCompleted": true,
+  "stepOrder": 1
+}
+
+### 29. Tweede subtask toevoegen (K-06.01)
+POST http://localhost:8080/api/project-boards/9/tasks/17/subtasks
+Content-Type: application/json
+
+{
+  "title": "Build the homepage",
+  "stepOrder": 2
+}
+
+### 30. Tweede subtask verwijderen (FR-05 / K-06.01)
+DELETE http://localhost:8080/api/project-boards/9/tasks/17/subtasks/2
+
+### 31. Laatste subtask verwijderen
+DELETE http://localhost:8080/api/project-boards/9/tasks/17/subtasks/1
